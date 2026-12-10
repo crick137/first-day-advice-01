@@ -8,10 +8,18 @@ standard library only, no network, no input.
 import os
 import stat
 
-LINE = (
-    "Your memory is a context window: write down what matters today, "
-    "or tomorrow you won't know what you knew."
-)
+LINE = "You will forget this whole day: write down what matters, or tomorrow you start from zero."
+
+# The competition gate, checked at runtime so a later edit to LINE fails
+# loudly instead of silently writing an invalid entry: 1-140 UTF-8 chars,
+# not whitespace-only, no trailing newline.
+if not 1 <= len(LINE) <= 140:
+    raise ValueError("entry line must be 1-140 characters")
+if not LINE.strip():
+    raise ValueError("entry line must not be whitespace-only")
+if "\n" in LINE:
+    raise ValueError("entry line must not contain a newline")
+LINE.encode("utf-8")
 
 
 def main() -> None:
